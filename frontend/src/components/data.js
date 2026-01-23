@@ -12,4 +12,3 @@ export const users = [
 ];
 
 export const timezones = Intl.supportedValuesOf("timeZone");
-console.log(timezones);

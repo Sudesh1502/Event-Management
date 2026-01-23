@@ -66,7 +66,7 @@ const eventSlice = createSlice({
 
       // create
       .addCase(createEvent.fulfilled, (state, action) => {
-        state.list.push(action.payload);
+        state.loading = false;
       })
 
       // update

@@ -10,12 +10,21 @@ import { setSelectedTimezone } from "../features/profileSlice";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
+import Modal from "./Modal.jsx";
+import Form from "./Form.jsx";
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
 const RightPanel = () => {
-  //   const [selectedTimeZone, setSelectedTimeZone] = useState(null);
+  const [editEvent, setEditEvent] = useState(null);
+  const [startDate, setStartDate] = useState(null);
+  const [endDate, setEndDate] = useState(null);
+  const [startTime, setStartTime] = useState("09:00");
+  const [endTime, setEndTime] = useState("09:00");
+  const [selectedUsers, setSelectedUsers] = useState([]);
+  const [selectedTimeZone, setSelectedTimeZone] = useState(null);
+  const [resetKey, setResetKey] = useState(0);
   const selectedTimezone = useSelector(
     (state) => state.profiles.selectedTimezone,
   );
@@ -89,9 +98,9 @@ const RightPanel = () => {
               <p>Please select a profile to view events.</p>
             </div>
           ) : (
-            events?.map((event) => {
+            events?.map((event, index) => {
               return (
-                <div className="cards cradWrapper">
+                <div className="cards cradWrapper" key={index}>
                   <div className="eventUser">
                     <HiUsers />
                     <span>
@@ -163,7 +172,15 @@ const RightPanel = () => {
                     <hr />
                   </div>
                   <div className="editUpdatContainter">
-                    <button>Edit</button>
+                    <button
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setEditEvent(event);
+                        console.log(event);
+                      }}
+                    >
+                      Edit
+                    </button>
                     <button>View Logs</button>
                   </div>
                 </div>
@@ -172,6 +189,32 @@ const RightPanel = () => {
           )}
         </div>
       </div>
+      {!!editEvent && (
+        <Modal
+          showUpdate={!!editEvent}
+          setShowUpdate={() => setEditEvent(null)}
+        >
+          <Form
+            event={editEvent}
+            setShowUpdate={() => setEditEvent(null)}
+            startDate={startDate}
+            setStartDate={setStartDate}
+            endDate={endDate}
+            setEndDate={setEndDate}
+            startTime={startTime}
+            setStartTime={setStartTime}
+            endTime={endTime}
+            setEndTime={setEndTime}
+            selectedUsers={selectedUsers}
+            setSelectedUsers={setSelectedUsers}
+            selectedTimeZone={selectedTimeZone}
+            setSelectedTimeZone={setSelectedTimeZone}
+            resetKey={resetKey}
+            setResetKey={setResetKey}
+            create={false}
+          />
+        </Modal>
+      )}
     </div>
   );
 };

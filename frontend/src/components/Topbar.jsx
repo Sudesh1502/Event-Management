@@ -23,9 +23,7 @@ const Topbar = () => {
   }, [dispatch]);
 
 
-  useEffect(() => {
-    console.log(selectedProfile)
-  }, [selectedProfile]);
+
 
 
 

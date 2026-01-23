@@ -14,6 +14,7 @@ const SelectDropdown = ({
   width = "16rem",
   showAddProfile = false,
   onChange,
+  value,
 }) => {
   const [showDropDown, setShowDropDown] = useState(false);
   const [addBtn, setAddBtn] = useState(false);
@@ -36,10 +37,21 @@ const SelectDropdown = ({
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
+  useEffect(() => {
+    if (multiselect) {
+      if (Array.isArray(value)) {
+        setSelectedUser(value);
+      }
+    } else {
+      if (value) {
+        setSelectedUser(value);
+      }
+    }
+  }, [value, multiselect]);
 
   const handleSelection = (item) => {
     if (multiselect) {
-      const exist = selectedUser.includes(item);
+      const exist = selectedUser.some((u) => u._id === item._id);
       const newValue = exist
         ? selectedUser.filter((val) => val !== item)
         : [...selectedUser, item];
@@ -130,10 +142,16 @@ const SelectDropdown = ({
           </div>
           {showAddProfile && (
             <div className="addProfile">
-              {addBtn && <input className="addProfileInput" type="text" onChange={(e)=>{
-                      e.preventDefault();
-                      setnewUserName(e.target.value);
-              }}/>}
+              {addBtn && (
+                <input
+                  className="addProfileInput"
+                  type="text"
+                  onChange={(e) => {
+                    e.preventDefault();
+                    setnewUserName(e.target.value);
+                  }}
+                />
+              )}
 
               {addBtn ? (
                 <button
