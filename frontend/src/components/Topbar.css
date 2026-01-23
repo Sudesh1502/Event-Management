@@ -1,0 +1,22 @@
+.topbar{
+    width:100%;
+    height: 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.title > p{
+    margin-top: 5px;
+    font-size: 0.8rem;
+    font-weight: 200;
+    color: rgb(107, 103, 103);
+}
+.title > h1{
+    font-size: 2rem;
+}
+
+
+
+@media (min-width: 768px) {
+    
+}

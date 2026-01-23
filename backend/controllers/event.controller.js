@@ -4,6 +4,7 @@ import EventLog from "../models/EventLog.model.js"
 import { convertToUTC } from "../utils/time.utils.js"
 
 export const createEvent = async(req, res) =>{
+    console.log(req.body);
     const{
         profiles,
         timezone,
@@ -34,6 +35,7 @@ export const createEvent = async(req, res) =>{
 
         return res.status(201).json(event);
     } catch (e) {
+        console.log(e)
         return res.status(500).json({error:e.message});
     }
 }

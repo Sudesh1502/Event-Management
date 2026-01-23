@@ -1,0 +1,179 @@
+import React, { useEffect, useState } from "react";
+import "./RightPanel.css";
+import { HiUsers } from "react-icons/hi2";
+import { FaRegCalendar, FaRegClock } from "react-icons/fa6";
+import SelectDropdown from "./SelectDropdown";
+import { timezones } from "./data.js";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchEvents } from "../features/eventSlice.js";
+import { setSelectedTimezone } from "../features/profileSlice";
+import dayjs from "dayjs";
+import utc from "dayjs/plugin/utc";
+import timezone from "dayjs/plugin/timezone";
+
+dayjs.extend(utc);
+dayjs.extend(timezone);
+
+const RightPanel = () => {
+  //   const [selectedTimeZone, setSelectedTimeZone] = useState(null);
+  const selectedTimezone = useSelector(
+    (state) => state.profiles.selectedTimezone,
+  );
+
+  const dispatch = useDispatch();
+
+  const selectedProfile = useSelector(
+    (state) => state.profiles.selectedProfile,
+  );
+
+  const { list: events, loading, error } = useSelector((state) => state.events);
+
+  useEffect(() => {
+    if (selectedProfile?._id) {
+      dispatch(fetchEvents(selectedProfile._id));
+    }
+  }, [selectedProfile, dispatch]);
+
+  const formatted = timezones.map((tz) => ({
+    name: tz,
+  }));
+
+  const formatDate = (utcDate, tz) => {
+    if (!utcDate) return "";
+    return dayjs.utc(utcDate).tz(tz).format("DD MMM YYYY");
+  };
+
+  const formatTime = (utcDate, tz) => {
+    if (!utcDate) return "";
+    return dayjs.utc(utcDate).tz(tz).format("hh:mm A");
+  };
+  const formatDateTime = (utcDate, tz) => {
+    if (!utcDate) return "";
+    return dayjs(utcDate).tz(tz).format("DD MMM YYYY, hh:mm A");
+  };
+
+  const formatProfiles = (profiles, maxLength = 15) => {
+    if (!Array.isArray(profiles)) return "";
+
+    const text = profiles
+      .map((p) => p?.name)
+      .filter(Boolean)
+      .join(", ");
+
+    return text.length > maxLength ? text.slice(0, 13) + "..." : text;
+  };
+
+  return (
+    <div className="card">
+      <h1 className="title">Events</h1>
+      <div className="form">
+        <div className="field">
+          <label className="label">Timezone</label>
+
+          <SelectDropdown
+            data={formatted}
+            name={selectedTimezone}
+            multiselect={false}
+            showAddProfile={false}
+            width="100%"
+            onChange={(tz) => dispatch(setSelectedTimezone(tz?.name))}
+          />
+        </div>
+      </div>
+
+      <div className="cardContainer">
+        <div className="cardBox">
+          {!selectedProfile ? (
+            <div className="">
+              <h1 className="">Events</h1>
+              <p>Please select a profile to view events.</p>
+            </div>
+          ) : (
+            events?.map((event) => {
+              return (
+                <div className="cards cradWrapper">
+                  <div className="eventUser">
+                    <HiUsers />
+                    <span>
+                      <strong>{formatProfiles(event?.profiles)}</strong>
+                    </span>
+                  </div>
+
+                  <div className="startDateTime">
+                    <FaRegCalendar />
+                    <div className="startContain">
+                      <div className="startDate">
+                        <strong>Start Date:</strong>{" "}
+                        {formatDate(
+                          event.startTimeUTC,
+                          selectedTimezone || selectedProfile?.timezone,
+                        )}
+                      </div>
+
+                      <div className="startTime">
+                        <FaRegClock />
+
+                        {formatTime(
+                          event.startTimeUTC,
+                          selectedTimezone || selectedProfile?.timezone,
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="endDateTime">
+                    <FaRegCalendar />
+                    <div className="endContain">
+                      <div className="endDate">
+                        <strong>End Date:</strong>{" "}
+                        {formatDate(
+                          event.endTimeUTC,
+                          selectedTimezone || selectedProfile?.timezone,
+                        )}
+                      </div>
+                      <div className="endTime">
+                        <FaRegClock />
+
+                        {formatTime(
+                          event.endTimeUTC,
+                          selectedTimezone || selectedProfile?.timezone,
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="">
+                    <hr />
+                  </div>
+                  <div className="created">
+                    Created{" "}
+                    {formatDateTime(
+                      event?.createdAtUTC,
+                      selectedTimezone || selectedProfile?.timezone,
+                    )}
+                  </div>
+                  <div className="updated">
+                    Updated{" "}
+                    {formatDateTime(
+                      event?.updatedAtUTC,
+                      selectedTimezone || selectedProfile?.timezone,
+                    )}
+                  </div>
+
+                  <div className="">
+                    <hr />
+                  </div>
+                  <div className="editUpdatContainter">
+                    <button>Edit</button>
+                    <button>View Logs</button>
+                  </div>
+                </div>
+              );
+            })
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default RightPanel;
