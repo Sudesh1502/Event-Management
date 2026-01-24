@@ -1,8 +1,9 @@
 import Event from "../models/Event.model.js";
 import EventLog from "../models/EventLog.model.js";
-
 import { convertToUTC } from "../utils/time.utils.js";
 
+
+//add new event
 export const createEvent = async (req, res) => {
   const { profiles, timezone, startDate, startTime, endDate, endTime, userId } =
     req.body;
@@ -31,6 +32,7 @@ export const createEvent = async (req, res) => {
   }
 };
 
+//edit/upadte the existing event
 export const updateEvent = async (req, res) => {
   const { profiles, timezone, startDate, startTime, endDate, endTime, userId } =
     req.body;
@@ -96,6 +98,7 @@ export const updateEvent = async (req, res) => {
   }
 };
 
+//fetch events based on userProfile id
 export const getEvents = async (req, res) => {
   const userId = req.params.id;
 
@@ -108,6 +111,7 @@ export const getEvents = async (req, res) => {
   }
 };
 
+//fetch events to showcase the history
 export const getEventsLogs = async (req, res) => {
   const eventId = req.params.id;
 

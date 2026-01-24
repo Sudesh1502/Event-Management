@@ -37,6 +37,8 @@ const SelectDropdown = ({
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
+
+
   useEffect(() => {
     if (multiselect) {
       if (Array.isArray(value)) {
@@ -48,6 +50,8 @@ const SelectDropdown = ({
       }
     }
   }, [value, multiselect]);
+
+
 
   const handleSelection = (item) => {
     if (multiselect) {
@@ -71,6 +75,8 @@ const SelectDropdown = ({
     }
   };
 
+
+
   const filteredData = data.filter((val) =>
     val.name.toLowerCase().includes(search.toLowerCase()),
   );
@@ -88,6 +94,7 @@ const SelectDropdown = ({
     setAddBtn(false);
   };
 
+  
   return (
     <div className="userSelection" ref={dropdownRef}>
       <div
@@ -126,10 +133,11 @@ const SelectDropdown = ({
             {filteredData.length === 0 ? (
               <div className="noData">No data found</div>
             ) : (
-              filteredData.map((us) => {
+              filteredData.map((us, index) => {
                 return (
                   <>
                     <div
+                    key={index}
                       className={`user ${
                         multiselect
                           ? selectedUser?.includes(us)

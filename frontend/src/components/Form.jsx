@@ -111,36 +111,7 @@ const Form = ({
     toast.success("Event created successfully");
   };
 
-  // const updateHandler = async () => {
-  //   if(!endDate || !startDate || !selectedUsers.length || !selectedTimeZone){
-  //     toast.error("all feilds are required");
-  //     return;
-  //   }
-  //   const result = await dispatch(
-  //     updateEvent({
-  //       id: event._id,
-  //       data: {
-  //         profiles: selectedUsers.map((u) => u._id),
-  //         timezone: selectedTimeZone,
-  //         startDate: dayjs(startDate).format("YYYY-MM-DD"),
-  //         startTime,
-  //         endDate: dayjs(endDate).format("YYYY-MM-DD"),
-  //         endTime,
-  //         userId: selectedProfile._id,
-  //       },
-  //     }),
-  //   );
-
-  //   if (updateEvent.fulfilled.match(result)) {
-  //     dispatch(fetchEvents(selectedProfile._id));
-  //     toast.success("Event updated successfully");
-  //     setShowUpdate(null);
-  //   }else{
-  //     toast.error("Failed");
-  //   }
-
-  // };
-
+  
   const updateHandler = async () => {
     if (!selectedProfile?._id) return;
 
@@ -150,7 +121,7 @@ const Form = ({
       userId: selectedProfile._id,
     };
 
-    // only add time if user actually changed it
+    
     if (
       dayjs(startDate).format("YYYY-MM-DD") !==
         dayjs(event.startTimeUTC).format("YYYY-MM-DD") ||

@@ -1,5 +1,6 @@
 import UserProfile from "../models/UserProfile.model.js";
 
+//add new users
 export const createProfile = async(req, res) =>{
     const {name, timezone} = req.body;
     try{
@@ -14,6 +15,7 @@ export const createProfile = async(req, res) =>{
     }
 }
 
+//fetch existing users
 export const getUserProfiles = async(req, res) =>{
     try {
         const userProfiles = await UserProfile.find();
