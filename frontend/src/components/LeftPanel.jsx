@@ -1,14 +1,6 @@
 import { useState } from "react";
 import "./LeftPanel.css";
-import SelectDropdown from "./SelectDropdown";
-import { users, timezones } from "./data.js";
-import PickDate from "./PickDate.jsx";
-import PickTime from "./PickTime.jsx";
-import { useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { fetchProfiles } from "../features/profileSlice.js";
-import { createEvent, fetchEvents } from "../features/eventSlice.js";
-import dayjs from "dayjs";
+
 import Form from "./Form.jsx";
 
 const LeftPanel = () => {
