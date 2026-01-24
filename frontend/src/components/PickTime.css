@@ -16,3 +16,17 @@
   padding-left: 38px;
   color: #6b7280;
 }
+
+@media (max-width: 436px) {
+  .timePickerWrapper {
+  position: relative;
+  width: 90%;
+  cursor: pointer;
+  font-size: 0.7rem !important;
+  
+}
+.timeInput.withIcon {
+  padding-left: 10px;
+  color: #6b7280;
+}
+}

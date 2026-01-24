@@ -21,7 +21,6 @@ export const getUserProfiles = async(req, res) =>{
         return res.status(200).json({userProfiles});
 
     } catch (e) {
-        
         return res.status(500).json({error:e.message});
 
     }

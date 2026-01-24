@@ -7,6 +7,8 @@ import PickTime from "./PickTime.jsx";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchProfiles } from "../features/profileSlice.js";
+import { toast } from "react-hot-toast";
+import { GrDocumentUpdate } from "react-icons/gr";
 import {
   createEvent,
   fetchEvents,
@@ -16,6 +18,7 @@ import {
 import dayjs from "dayjs";
 
 const Form = ({
+  width,
   startDate,
   setStartDate,
   endDate,
@@ -33,6 +36,7 @@ const Form = ({
   event,
   create,
   setShowUpdate,
+  setShowEdit,
 }) => {
   const [form, setForm] = useState({
     profiles: [],
@@ -56,7 +60,6 @@ const Form = ({
   useEffect(() => {
     if (!event || !Array.isArray(event.profiles)) return;
 
-    
     const matchedProfiles = users.filter((u) =>
       event.profiles.some((ep) =>
         typeof ep === "string" ? ep === u._id : ep._id === u._id,
@@ -74,8 +77,14 @@ const Form = ({
   }, [event, users]);
 
   const submitHandler = async () => {
-    if (!selectedProfile?._id) return;
-
+    if (!selectedProfile?._id) {
+      toast.error("Please select a profile");
+      return;
+    }
+    if (!endDate || !startDate || !selectedUsers.length || !selectedTimeZone) {
+      toast.error("all feilds are required");
+      return;
+    }
     const resultAction = await dispatch(
       createEvent({
         profiles: selectedUsers.map((u) => u._id),
@@ -99,21 +108,71 @@ const Form = ({
     setSelectedUsers([]);
     setSelectedTimeZone("Asia/Calcutta");
     setResetKey((prev) => prev + 1);
+    toast.success("Event created successfully");
   };
 
+  // const updateHandler = async () => {
+  //   if(!endDate || !startDate || !selectedUsers.length || !selectedTimeZone){
+  //     toast.error("all feilds are required");
+  //     return;
+  //   }
+  //   const result = await dispatch(
+  //     updateEvent({
+  //       id: event._id,
+  //       data: {
+  //         profiles: selectedUsers.map((u) => u._id),
+  //         timezone: selectedTimeZone,
+  //         startDate: dayjs(startDate).format("YYYY-MM-DD"),
+  //         startTime,
+  //         endDate: dayjs(endDate).format("YYYY-MM-DD"),
+  //         endTime,
+  //         userId: selectedProfile._id,
+  //       },
+  //     }),
+  //   );
+
+  //   if (updateEvent.fulfilled.match(result)) {
+  //     dispatch(fetchEvents(selectedProfile._id));
+  //     toast.success("Event updated successfully");
+  //     setShowUpdate(null);
+  //   }else{
+  //     toast.error("Failed");
+  //   }
+
+  // };
+
   const updateHandler = async () => {
+    if (!selectedProfile?._id) return;
+
+    const data = {
+      profiles: selectedUsers.map((u) => u._id),
+      timezone: selectedTimeZone,
+      userId: selectedProfile._id,
+    };
+
+    // only add time if user actually changed it
+    if (
+      dayjs(startDate).format("YYYY-MM-DD") !==
+        dayjs(event.startTimeUTC).format("YYYY-MM-DD") ||
+      startTime !== dayjs(event.startTimeUTC).format("HH:mm")
+    ) {
+      data.startDate = dayjs(startDate).format("YYYY-MM-DD");
+      data.startTime = startTime;
+    }
+
+    if (
+      dayjs(endDate).format("YYYY-MM-DD") !==
+        dayjs(event.endTimeUTC).format("YYYY-MM-DD") ||
+      endTime !== dayjs(event.endTimeUTC).format("HH:mm")
+    ) {
+      data.endDate = dayjs(endDate).format("YYYY-MM-DD");
+      data.endTime = endTime;
+    }
+
     const result = await dispatch(
       updateEvent({
         id: event._id,
-        data: {
-          profiles: selectedUsers.map((u) => u._id),
-          timezone: selectedTimeZone,
-          startDate: dayjs(startDate).format("YYYY-MM-DD"),
-          startTime,
-          endDate: dayjs(endDate).format("YYYY-MM-DD"),
-          endTime,
-          userId: selectedProfile._id,
-        },
+        data,
       }),
     );
 
@@ -148,7 +207,7 @@ const Form = ({
   ]);
 
   return (
-    <div className="card">
+    <div className="card" style={{ width }}>
       <h1 className="title">{create ? `Create Event` : `Update Event`}</h1>
 
       <div className="form">
@@ -177,6 +236,11 @@ const Form = ({
             multiselect={false}
             showAddProfile={false}
             width="100%"
+            value={
+              selectedTimeZone
+                ? { name: selectedTimeZone }
+                : { name: event?.eventTimezone }
+            }
             onChange={(tz) => setSelectedTimeZone(tz?.name)}
           />
         </div>
@@ -221,9 +285,22 @@ const Form = ({
             + Create Event
           </button>
         ) : (
-          <button className="btn" onClick={updateHandler}>
-            + Update Event
-          </button>
+          <div className="upDateCancel">
+            <button className="btn updatebtn" onClick={updateHandler}>
+              <GrDocumentUpdate />
+              &nbsp; Update Event
+            </button>
+            <button
+              className="btn cancelbtn"
+              onClick={(e) => {
+                e.preventDefault();
+                setShowEdit(false);
+                setShowUpdate(false);
+              }}
+            >
+              Cancel
+            </button>
+          </div>
         )}
       </div>
     </div>

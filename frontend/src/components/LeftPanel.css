@@ -111,7 +111,7 @@
   height: 45px;
   border-radius: 12px;
   border: none;
-  background: purple;
+  background: rgb(202, 9, 202);
   color: #fff;
   font-size: 15px;
   font-weight: 600;
@@ -127,12 +127,12 @@
   width: 100%;
 }
 .dateWrapper {
-  flex: 4;
+  /* flex: 4; */
   position: relative;
   width: 100%;
 }
 .TimeWrapper {
-  flex: 1;
+  /* flex: 1; */
   position: relative;
   width: 100%;
 }
@@ -149,4 +149,53 @@
   position: absolute;
   left: 10px;
   top: 10px;
+}
+
+.upDateCancel{
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  gap: 20px;
+}
+
+.upDateCancel .btn{
+  width: 7rem;
+  font-size: 0.8rem;
+  font-weight: 200;
+}
+
+.updatebtn{
+  width: 8rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* padding: 10px 10px; */
+}
+
+.cancelbtn{
+  background-color: rgb(192, 186, 186);
+  color: black;
+  border: 1px solid gray;
+}
+@media (max-width: 436px) {
+  .row{
+    display: flex;
+    gap: 5px;
+    overflow: hidden;
+}
+
+  .small {
+    max-width: 100%;
+  }
+
+  .dateWrapper {
+  /* flex: 1; */
+  position: relative;
+  width: 60%;
+}
+.TimeWrapper {
+  /* flex: 1; */
+  position: relative;
+  width: 40%;
+}
 }

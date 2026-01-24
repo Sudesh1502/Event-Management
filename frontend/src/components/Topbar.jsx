@@ -6,30 +6,22 @@ import { FaCheck } from "react-icons/fa6";
 import SelectDropdown from "./SelectDropdown";
 
 import { useDispatch, useSelector } from "react-redux";
-import {
-  fetchProfiles,
-  setSelectedProfile,
-} from '../features/profileSlice.js'
+import { fetchProfiles, setSelectedProfile } from "../features/profileSlice.js";
 const Topbar = () => {
-  
   const dispatch = useDispatch();
 
-  const { list: users, selectedProfile, loading } = useSelector(
-    (state) => state.profiles
-  );
+  const {
+    list: users,
+    selectedProfile,
+    loading,
+  } = useSelector((state) => state.profiles);
 
   useEffect(() => {
     dispatch(fetchProfiles());
   }, [dispatch]);
 
-
-
-
-
-
   const userRef = useRef(null);
 
-  
   return (
     <div className="topbar">
       <div className="title">

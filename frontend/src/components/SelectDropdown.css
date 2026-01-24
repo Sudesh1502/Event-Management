@@ -7,6 +7,43 @@
   justify-content: space-between;
   align-items: center;
   background: #f7f7f7;
+  transition: ease-in-out 0.2s;
+}
+
+.selectUser:hover{
+  background-color: rgb(202, 9, 202) !important;
+  color: white;
+}
+.selectUser:active{
+  background-color: rgb(202, 9, 202) !important;
+  color: white;
+}
+
+.userSelection:hover{
+  background-color: rgb(202, 9, 202) !important;
+  /* color: white; */
+  overflow: hidden;
+  border-radius: 4px;
+
+}
+.userSelection:active{
+ 
+  color: black;
+
+}
+
+.user:hover{
+  color: white;
+  background-color: rgb(202, 9, 202);
+}
+.current{
+  color: white;
+  background-color: rgb(202, 9, 202) !important;
+  transition: ease-in-out0.2s;
+}
+.user:active{
+  color: white;
+  background-color: rgb(202, 9, 202);
 }
 
 .dropdown {
@@ -102,7 +139,9 @@
 input:focus {
   outline: 2px solid rgb(230, 130, 230);
 }
-
+input:hover{
+  outline: 2px solid rgb(230, 130, 230);
+}
 .addProfile > button {
   flex:1;
   display: flex;
@@ -115,4 +154,19 @@ input:focus {
   border-radius: 6px;
   border: 1px solid gray;
   cursor: pointer;
+}
+
+.noData{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.addProfileBtn{
+  transition: ease-in-out 0.2s;
+}
+
+.addProfileBtn:hover{
+  background-color: rgb(202, 9, 202);
+  color: white;
 }

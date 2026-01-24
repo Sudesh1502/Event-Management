@@ -138,13 +138,21 @@
     border: 1px solid gray;
     outline: none;
     transition: ease-in-out 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
 }
 
 .editUpdatContainter button:hover{
-    background-color: purple;
+    background-color: rgb(202, 9, 202);
     color: white;
 }
 
 .cards{
     height: 16rem;
+}
+
+.emptyState{
+  padding: 30px;
 }

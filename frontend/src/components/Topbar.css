@@ -17,6 +17,16 @@
 
 
 
-@media (min-width: 768px) {
-    
+@media (max-width: 768px) {
+    .topbar{
+        flex-wrap: wrap;
+        width: 100%;
+    }
+}
+
+@media (max-width: 685px) {
+    .topbar{
+        width: 100%;
+        flex-wrap: wrap;
+    }
 }

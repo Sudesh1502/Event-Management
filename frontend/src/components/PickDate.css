@@ -1,6 +1,6 @@
 .dateInputWrapper {
   position: relative;
-  width: 28rem;
+  width: 20rem;
   cursor: pointer;
 }
 
@@ -35,3 +35,11 @@
   border-radius: 50%;
 }
 
+@media (max-width: 436px) {
+  .dateInputWrapper {
+  position: relative;
+  width: 10rem;
+  cursor: pointer;
+}
+
+}

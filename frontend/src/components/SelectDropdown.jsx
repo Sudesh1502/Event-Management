@@ -122,23 +122,38 @@ const SelectDropdown = ({
             </span>
           </div>
 
-          <div className="userList">
-            {filteredData.map((us) => {
-              return (
-                <>
-                  <div className="user" onClick={() => handleSelection(us)}>
-                    {(multiselect
-                      ? selectedUser?.includes(us)
-                      : selectedUser === us) && (
-                      <span className="check-icon">
-                        <FaCheck />
-                      </span>
-                    )}
-                    <p>{us.name}</p>
-                  </div>
-                </>
-              );
-            })}
+          <div className={`userList  ${filteredData.length === 0 ? `noData` :``}`}>
+            {filteredData.length === 0 ? (
+              <div className="noData">No data found</div>
+            ) : (
+              filteredData.map((us) => {
+                return (
+                  <>
+                    <div
+                      className={`user ${
+                        multiselect
+                          ? selectedUser?.includes(us)
+                            ? "current"
+                            : ""
+                          : selectedUser === us
+                            ? "current"
+                            : ""
+                      }`}
+                      onClick={() => handleSelection(us)}
+                    >
+                      {(multiselect
+                        ? selectedUser?.includes(us)
+                        : selectedUser === us) && (
+                        <span className="check-icon">
+                          <FaCheck />
+                        </span>
+                      )}
+                      <p>{us.name}</p>
+                    </div>
+                  </>
+                );
+              })
+            )}
           </div>
           {showAddProfile && (
             <div className="addProfile">
@@ -154,7 +169,7 @@ const SelectDropdown = ({
               )}
 
               {addBtn ? (
-                <button
+                <button className="addProfileBtn"
                   onClick={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
@@ -165,6 +180,7 @@ const SelectDropdown = ({
                 </button>
               ) : (
                 <button
+                className="addProfileBtn"
                   onClick={(e) => {
                     e.preventDefault();
                     e.stopPropagation();

@@ -5,18 +5,23 @@ import { FaRegCalendar, FaRegClock } from "react-icons/fa6";
 import SelectDropdown from "./SelectDropdown";
 import { timezones } from "./data.js";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchEvents } from "../features/eventSlice.js";
+import { clearEvents, fetchEvents } from "../features/eventSlice.js";
 import { setSelectedTimezone } from "../features/profileSlice";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
 import Modal from "./Modal.jsx";
 import Form from "./Form.jsx";
+import EventLog from "./EventLog.jsx";
+import { FaEdit } from "react-icons/fa";
+import { LuLogs } from "react-icons/lu";
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
 const RightPanel = () => {
+  const [showEdit, setShowEdit] = useState(false);
+  const [showLog, setShowLog] = useState(false);
   const [editEvent, setEditEvent] = useState(null);
   const [startDate, setStartDate] = useState(null);
   const [endDate, setEndDate] = useState(null);
@@ -38,10 +43,14 @@ const RightPanel = () => {
   const { list: events, loading, error } = useSelector((state) => state.events);
 
   useEffect(() => {
-    if (selectedProfile?._id) {
-      dispatch(fetchEvents(selectedProfile._id));
+    if (!selectedProfile?._id) {
+      dispatch(clearEvents());
+      return;
     }
-  }, [selectedProfile, dispatch]);
+
+    dispatch(clearEvents());
+    dispatch(fetchEvents(selectedProfile._id));
+  }, [selectedProfile?._id, dispatch]);
 
   const formatted = timezones.map((tz) => ({
     name: tz,
@@ -92,6 +101,11 @@ const RightPanel = () => {
 
       <div className="cardContainer">
         <div className="cardBox">
+          {selectedProfile && !loading && events.length === 0 && (
+            <div className="emptyState">
+              <p>No events found...</p>
+            </div>
+          )}
           {!selectedProfile ? (
             <div className="">
               <h1 className="">Events</h1>
@@ -176,12 +190,20 @@ const RightPanel = () => {
                       onClick={(e) => {
                         e.preventDefault();
                         setEditEvent(event);
-                        console.log(event);
+                        setShowEdit(true);
                       }}
                     >
-                      Edit
+                      <FaEdit /> Edit
                     </button>
-                    <button>View Logs</button>
+                    <button
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setEditEvent(event);
+                        setShowLog(true);
+                      }}
+                    >
+                      <LuLogs /> View Logs
+                    </button>
                   </div>
                 </div>
               );
@@ -194,24 +216,39 @@ const RightPanel = () => {
           showUpdate={!!editEvent}
           setShowUpdate={() => setEditEvent(null)}
         >
-          <Form
-            event={editEvent}
+          {!showLog && showEdit && (
+            <Form
+              width="35rem"
+              setShowEdit={setShowEdit}
+              event={editEvent}
+              setShowUpdate={() => setEditEvent(null)}
+              startDate={startDate}
+              setStartDate={setStartDate}
+              endDate={endDate}
+              setEndDate={setEndDate}
+              startTime={startTime}
+              setStartTime={setStartTime}
+              endTime={endTime}
+              setEndTime={setEndTime}
+              selectedUsers={selectedUsers}
+              setSelectedUsers={setSelectedUsers}
+              selectedTimeZone={selectedTimeZone}
+              setSelectedTimeZone={setSelectedTimeZone}
+              resetKey={resetKey}
+              setResetKey={setResetKey}
+              create={false}
+            />
+          )}
+        </Modal>
+      )}
+
+      {showLog && (
+        <Modal>
+          <EventLog
+            showLog={showLog}
+            setShowLog={setShowLog}
             setShowUpdate={() => setEditEvent(null)}
-            startDate={startDate}
-            setStartDate={setStartDate}
-            endDate={endDate}
-            setEndDate={setEndDate}
-            startTime={startTime}
-            setStartTime={setStartTime}
-            endTime={endTime}
-            setEndTime={setEndTime}
-            selectedUsers={selectedUsers}
-            setSelectedUsers={setSelectedUsers}
-            selectedTimeZone={selectedTimeZone}
-            setSelectedTimeZone={setSelectedTimeZone}
-            resetKey={resetKey}
-            setResetKey={setResetKey}
-            create={false}
+            editEvent={editEvent}
           />
         </Modal>
       )}
